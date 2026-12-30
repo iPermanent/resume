@@ -112,10 +112,101 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
-    .lang-group {
+    .lang-dropdown {
+      position: relative;
+    }
+
+    .lang-trigger {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-trigger:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-pill);
+    }
+
+    .lang-trigger svg {
+      width: 12px;
+      height: 12px;
+      color: var(--text-muted);
+      transition: transform 0.15s ease;
+    }
+
+    .lang-dropdown.open .lang-trigger svg {
+      transform: rotate(180deg);
+    }
+
+    .lang-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 162px;
+      padding: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 1100;
+    }
+
+    .lang-dropdown.open .lang-menu {
+      display: flex;
+    }
+
+    .lang-option {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 2px;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .lang-option:hover {
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--text-primary);
+    }
+
+    .lang-option.active {
+      background: var(--bg-pill);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .lang-option .lang-check {
+      opacity: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .lang-option.active .lang-check {
+      opacity: 1;
     }
 
     .lang-btn {
@@ -135,12 +226,6 @@
     .lang-btn:hover {
       color: var(--text-primary);
       background: rgba(255, 255, 255, 0.06);
-    }
-
-    .lang-btn.active {
-      color: #090d16;
-      background: var(--accent);
-      font-weight: 600;
     }
 
     .toolbar-divider {
@@ -808,13 +893,19 @@
 <body>
   <!-- Top-Right Controls -->
   <div class="toolbar" role="navigation" aria-label="Language and export controls">
-    <div class="lang-group" id="langGroup">
-      <button class="lang-btn" data-lang="zh" title="中文">中文</button>
-      <button class="lang-btn" data-lang="en" title="English">EN</button>
-      <button class="lang-btn" data-lang="fr" title="Français">FR</button>
-      <button class="lang-btn" data-lang="es" title="Español">ES</button>
-      <button class="lang-btn" data-lang="de" title="Deutsch">DE</button>
-      <button class="lang-btn" data-lang="ja" title="日本語">日本語</button>
+    <div class="lang-dropdown" id="langDropdown">
+      <button class="lang-trigger" id="langTrigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span id="langTriggerText">🇨🇳 中文</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language selector">
+        <button class="lang-option" data-lang="zh" role="option"><span>🇨🇳 中文</span><span class="lang-check">✓</span></button>
+        <button class="lang-option" data-lang="en" role="option"><span>🇺🇸 English</span><span class="lang-check">✓</span></button>
+        <button class="lang-option" data-lang="fr" role="option"><span>🇫🇷 Français</span><span class="lang-check">✓</span></button>
+        <button class="lang-option" data-lang="es" role="option"><span>🇪🇸 Español</span><span class="lang-check">✓</span></button>
+        <button class="lang-option" data-lang="de" role="option"><span>🇩🇪 Deutsch</span><span class="lang-check">✓</span></button>
+        <button class="lang-option" data-lang="ja" role="option"><span>🇯🇵 日本語</span><span class="lang-check">✓</span></button>
+      </div>
     </div>
     <div class="toolbar-divider"></div>
     <button class="lang-btn" id="themeBtn" type="button" title="Toggle Light / Dark Theme" aria-label="Toggle theme">☀️</button>
@@ -1890,8 +1981,19 @@
       document.title = d.docTitle;
       document.getElementById("printLabel").textContent = d.printBtn;
 
-      document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
+      const LANG_BADGES = {
+        zh: "🇨🇳 中文",
+        en: "🇺🇸 EN",
+        fr: "🇫🇷 FR",
+        es: "🇪🇸 ES",
+        de: "🇩🇪 DE",
+        ja: "🇯🇵 日本語"
+      };
+      document.getElementById("langTriggerText").textContent = LANG_BADGES[lang] || "🇺🇸 EN";
+      document.querySelectorAll(".lang-option").forEach(opt => {
+        const isActive = opt.dataset.lang === lang;
+        opt.classList.toggle("active", isActive);
+        opt.setAttribute("aria-selected", isActive ? "true" : "false");
       });
 
       const summarySection = `
@@ -1957,12 +2059,34 @@
     }
 
     // Event Bindings
-    document.getElementById("langGroup").addEventListener("click", (e) => {
-      const btn = e.target.closest(".lang-btn");
-      if (!btn) return;
-      const lang = btn.dataset.lang;
+    const langDropdown = document.getElementById("langDropdown");
+    const langTrigger = document.getElementById("langTrigger");
+
+    function setDropdownOpen(open) {
+      langDropdown.classList.toggle("open", open);
+      langTrigger.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    langTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setDropdownOpen(!langDropdown.classList.contains("open"));
+    });
+
+    document.getElementById("langMenu").addEventListener("click", (e) => {
+      const opt = e.target.closest(".lang-option");
+      if (!opt) return;
+      const lang = opt.dataset.lang;
       localStorage.setItem("resume_lang", lang);
+      setDropdownOpen(false);
       render(lang);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!langDropdown.contains(e.target)) setDropdownOpen(false);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setDropdownOpen(false);
     });
 
     function applyTheme(theme) {
