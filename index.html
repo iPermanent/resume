@@ -414,7 +414,7 @@
     /* Skills */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
@@ -754,7 +754,8 @@
       [data-locale="es"] .layout-grid,
       [data-locale="de"] .entry-card,
       [data-locale="de"] .de-edu-row,
-      [data-locale="ja"] .ja-meta-table {
+      [data-locale="ja"] .ja-meta-table,
+      .skills-grid {
         grid-template-columns: 1fr;
       }
       [data-locale="de"] .entry-period,
@@ -939,8 +940,8 @@
         subName: "Heng Zhang",
         role: "资深 iOS 开发工程师 / 移动端架构师",
         location: "中国 · 武汉",
-        expYears: "15 年研发经验",
-        personalMeta: "男 · 36岁",
+        expYears: "15+ 年研发经验",
+        personalMeta: "",
         labels: {
           summary: "个人优势",
           skills: "核心技能",
@@ -952,11 +953,12 @@
           content: "工作内容",
           impact: "核心业绩"
         },
-        summary: "15 年资深移动端研发与架构经验，曾就职于阿里巴巴、网易等一线互联网大厂，具备大型 App 组件化/二进制工程体系建设及团队管理经验。精通 iOS 原生开发（Objective-C / Swift），具备 React Native 纯原生重构、HarmonyOS（ArkTS）及 Flutter 跨端落地能力；熟练使用 Ruby、Python 编写工程化自动化脚本，并深度运用 Cursor、GitHub Copilot、Codex、Antigravity 等 AI 编码工具持续提升团队研发效能。",
+        summary: "15+ 年资深移动端研发与架构经验，曾就职于阿里巴巴、网易等一线互联网大厂，具备大型 App 组件化/二进制工程体系建设及团队管理经验。精通 iOS 原生开发（Objective-C / Swift），具备 React Native 纯原生重构、HarmonyOS（ArkTS）及 Flutter 跨端落地能力；熟练使用 Ruby、Python 编写工程化自动化脚本，并深度运用 Cursor、GitHub Copilot、Codex、Antigravity 等 AI 编码工具持续提升团队研发效能。",
         skills: [
-          { title: "iOS 原生核心", items: ["Objective-C", "Swift", "UIKit", "Swift Package Manager (SPM)", "CocoaPods 组件化/二进制", "FMDB", "WebSocket", "JitsiSDK"], highlight: true },
-          { title: "跨端与前端", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "JavaScript", "H5 离线包", "XML 跨平台中间件", "JSP"], highlight: false },
-          { title: "工程化与 AI 提效", items: ["Fastlane", "Jenkins", "Ruby 自动化脚本", "Python", "C++ 联调", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
+          { title: "iOS 原生与架构", items: ["Objective-C", "Swift", "UIKit", "Swift Package Manager (SPM)", "CocoaPods (二进制组件化)", "FMDB", "WebSocket", "JitsiSDK"], highlight: true },
+          { title: "跨端与多端开发", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "Android"], highlight: false },
+          { title: "Web 与底层联调", items: ["JavaScript", "H5 离线包", "C++ 跨层联调", "XML 跨平台中间件", "JSP"], highlight: false },
+          { title: "CI/CD 自动化与 AI 提效", items: ["Fastlane", "Jenkins", "Ruby 脚本", "Python", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
         ],
         experience: [
           {
@@ -1108,8 +1110,9 @@
         summary: "Senior Mobile Architect & iOS Engineer with 15+ years of experience delivering high-scale consumer and enterprise applications at Alibaba, NetEase, and leading tech firms. Deep expertise in native iOS (Objective-C / Swift), large-scale CocoaPods binary modularization, React Native-to-native rewrites, and cross-platform delivery (HarmonyOS ArkTS, Flutter). Proficient in Ruby/Python build automation and leveraging modern AI engineering tools (Cursor, GitHub Copilot, Codex, Antigravity) to accelerate delivery.",
         skills: [
           { title: "iOS Native & Architecture", items: ["Objective-C", "Swift", "UIKit", "Swift Package Manager (SPM)", "CocoaPods (Binary Modularization)", "FMDB", "WebSocket", "JitsiSDK"], highlight: true },
-          { title: "Cross-Platform & Web", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "JavaScript", "H5 Offline Caching", "XML Middleware", "JSP"], highlight: false },
-          { title: "Automation & AI Tooling", items: ["Fastlane", "Jenkins", "Ruby", "Python", "C++ Integration", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
+          { title: "Cross-Platform & Mobile", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "Android"], highlight: false },
+          { title: "Web & Low-Level Integration", items: ["JavaScript", "H5 Offline Caching", "C++ Cross-Layer Debugging", "XML Middleware", "JSP"], highlight: false },
+          { title: "CI/CD, Automation & AI", items: ["Fastlane", "Jenkins", "Ruby", "Python", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
         ],
         experience: [
           {
@@ -1237,8 +1240,8 @@
         subName: "张恒",
         role: "Ingénieur iOS Senior & Architecte Mobile",
         location: "Wuhan, Chine",
-        expYears: "15 ans d'expérience",
-        personalMeta: "36 ans",
+        expYears: "15+ ans d'expérience",
+        personalMeta: "",
         labels: {
           summary: "Profil",
           skills: "Compétences",
@@ -1249,11 +1252,12 @@
           hobbies: "Centres d'intérêt",
           impact: "Réalisations"
         },
-        summary: "Ingénieur iOS Senior et Architecte Mobile fort de 15 ans d'expérience au sein de leaders technologiques tels qu'Alibaba et NetEase. Expert en développement natif iOS (Objective-C / Swift), modularisation binaire CocoaPods, refonte native depuis React Native et développement multiplateforme (HarmonyOS ArkTS, Flutter). Maîtrise de l'automatisation (Ruby, Python) et des outils d'ingénierie assistée par IA (Cursor, GitHub Copilot, Codex, Antigravity).",
+        summary: "Ingénieur iOS Senior et Architecte Mobile fort de 15+ ans d'expérience au sein de leaders technologiques tels qu'Alibaba et NetEase. Expert en développement natif iOS (Objective-C / Swift), modularisation binaire CocoaPods, refonte native depuis React Native et développement multiplateforme (HarmonyOS ArkTS, Flutter). Maîtrise de l'automatisation (Ruby, Python) et des outils d'ingénierie assistée par IA (Cursor, GitHub Copilot, Codex, Antigravity).",
         skills: [
           { title: "iOS Natif & Architecture", items: ["Objective-C", "Swift", "UIKit", "Swift Package Manager (SPM)", "CocoaPods Binaire", "FMDB", "WebSocket", "JitsiSDK"], highlight: true },
-          { title: "Multiplateforme & Web", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "JavaScript", "H5 Hors-ligne", "XML", "JSP"], highlight: false },
-          { title: "Outillage & IA", items: ["Fastlane", "Jenkins", "Ruby", "Python", "C++", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
+          { title: "Multiplateforme & Mobile", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "Android"], highlight: false },
+          { title: "Web & Intégration Bas Niveau", items: ["JavaScript", "H5 Hors-ligne", "C++", "XML Middleware", "JSP"], highlight: false },
+          { title: "CI/CD, Outillage & IA", items: ["Fastlane", "Jenkins", "Ruby", "Python", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
         ],
         experience: [
           {
@@ -1379,8 +1383,8 @@
         subName: "张恒",
         role: "Ingeniero iOS Senior y Arquitecto Móvil",
         location: "Wuhan, China",
-        expYears: "15 años de experiencia",
-        personalMeta: "36 años",
+        expYears: "15+ años de experiencia",
+        personalMeta: "",
         labels: {
           summary: "Perfil Profesional",
           skills: "Habilidades Técnicas",
@@ -1391,11 +1395,12 @@
           hobbies: "Intereses",
           impact: "Logros"
         },
-        summary: "Ingeniero iOS Senior y Arquitecto Móvil con 15 años de experiencia en empresas líderes como Alibaba y NetEase. Especializado en desarrollo nativo iOS (Objective-C / Swift), modularización binaria con CocoaPods, migración nativa desde React Native y soluciones multiplataforma (HarmonyOS ArkTS, Flutter). Experto en automatización con Ruby/Python y herramientas de desarrollo con IA (Cursor, GitHub Copilot, Codex, Antigravity).",
+        summary: "Ingeniero iOS Senior y Arquitecto Móvil con 15+ años de experiencia en empresas líderes como Alibaba y NetEase. Especializado en desarrollo nativo iOS (Objective-C / Swift), modularización binaria con CocoaPods, migración nativa desde React Native y soluciones multiplataforma (HarmonyOS ArkTS, Flutter). Experto en automatización con Ruby/Python y herramientas de desarrollo con IA (Cursor, GitHub Copilot, Codex, Antigravity).",
         skills: [
           { title: "iOS Nativo y Arquitectura", items: ["Objective-C", "Swift", "UIKit", "Swift Package Manager (SPM)", "CocoaPods Binario", "FMDB", "WebSocket", "JitsiSDK"], highlight: true },
-          { title: "Multiplataforma y Web", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "JavaScript", "H5 Offline", "XML", "JSP"], highlight: false },
-          { title: "Automatización e IA", items: ["Fastlane", "Jenkins", "Ruby", "Python", "C++", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
+          { title: "Multiplataforma y Móvil", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "Android"], highlight: false },
+          { title: "Web e Integración de Bajo Nivel", items: ["JavaScript", "H5 Offline", "C++", "XML Middleware", "JSP"], highlight: false },
+          { title: "CI/CD, Automatización e IA", items: ["Fastlane", "Jenkins", "Ruby", "Python", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
         ],
         experience: [
           {
@@ -1518,8 +1523,8 @@
         subName: "张恒",
         role: "Senior iOS-Entwickler & Mobile Architect",
         location: "Wuhan, China",
-        expYears: "15 Jahre Berufserfahrung",
-        personalMeta: "Männlich · 36 Jahre",
+        expYears: "15+ Jahre Berufserfahrung",
+        personalMeta: "",
         labels: {
           summary: "Kurzprofil",
           skills: "Fachkompetenzen",
@@ -1530,11 +1535,12 @@
           hobbies: "Interessen",
           impact: "Erfolge"
         },
-        summary: "Senior Mobile Architect und iOS-Entwickler mit 15 Jahren Berufserfahrung bei führenden Technologieunternehmen wie Alibaba und NetEase. Umfassende Expertise in nativer iOS-Entwicklung (Objective-C / Swift), binärer CocoaPods-Modularisierung, nativen Rewrites von React Native sowie Cross-Platform-Entwicklung (HarmonyOS ArkTS, Flutter). Versiert in Build-Automatisierung (Ruby, Python) und KI-gestützter Softwareentwicklung (Cursor, GitHub Copilot, Codex, Antigravity).",
+        summary: "Senior Mobile Architect und iOS-Entwickler mit 15+ Jahren Berufserfahrung bei führenden Technologieunternehmen wie Alibaba und NetEase. Umfassende Expertise in nativer iOS-Entwicklung (Objective-C / Swift), binärer CocoaPods-Modularisierung, nativen Rewrites von React Native sowie Cross-Platform-Entwicklung (HarmonyOS ArkTS, Flutter). Versiert in Build-Automatisierung (Ruby, Python) und KI-gestützter Softwareentwicklung (Cursor, GitHub Copilot, Codex, Antigravity).",
         skills: [
           { title: "iOS Nativ & Architektur", items: ["Objective-C", "Swift", "UIKit", "Swift Package Manager (SPM)", "CocoaPods (Binär)", "FMDB", "WebSocket", "JitsiSDK"], highlight: true },
-          { title: "Cross-Platform & Web", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "JavaScript", "H5 Offline", "XML", "JSP"], highlight: false },
-          { title: "Automatisierung & KI", items: ["Fastlane", "Jenkins", "Ruby", "Python", "C++ Schnittstellen", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
+          { title: "Cross-Platform & Mobile", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "Android"], highlight: false },
+          { title: "Web & Systemnahe Integration", items: ["JavaScript", "H5 Offline", "C++ Schnittstellen", "XML Middleware", "JSP"], highlight: false },
+          { title: "CI/CD, Automatisierung & KI", items: ["Fastlane", "Jenkins", "Ruby", "Python", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
         ],
         experience: [
           {
@@ -1657,8 +1663,8 @@
         subName: "チョウ コウ / Heng Zhang",
         role: "シニアiOSエンジニア / モバイルアーキテクト",
         location: "中国・武漢",
-        expYears: "実務経験 15年",
-        personalMeta: "男性・36歳",
+        expYears: "実務経験 15+年",
+        personalMeta: "",
         labels: {
           summary: "職務要約・自己PR",
           skills: "テクニカルスキル",
@@ -1669,11 +1675,12 @@
           hobbies: "趣味",
           impact: "主な成果"
         },
-        summary: "Alibaba（アリババ）やNetEase（網易）などの大手IT企業を含む15年以上のモバイル開発・アーキテクチャ設計経験を持つシニアiOSエンジニアです。Objective-C / SwiftによるiOSネイティブ開発、CocoaPodsによるバイナリコンポーネント化、React Nativeからのフルネイティブ刷新、HarmonyOS（ArkTS）およびFlutterによるクロスプラットフォーム開発に精通しています。Ruby・Pythonを用いた開発自動化に加え、Cursor・GitHub Copilot・Codex・AntigravityなどのAI開発ツールを積極的に活用し、チームの生産性向上に貢献しています。",
+        summary: "Alibaba（アリババ）やNetEase（網易）などの大手IT企業を含む15+年以上のモバイル開発・アーキテクチャ設計経験を持つシニアiOSエンジニアです。Objective-C / SwiftによるiOSネイティブ開発、CocoaPodsによるバイナリコンポーネント化、React Nativeからのフルネイティブ刷新、HarmonyOS（ArkTS）およびFlutterによるクロスプラットフォーム開発に精通しています。Ruby・Pythonを用いた開発自動化に加え、Cursor・GitHub Copilot・Codex・AntigravityなどのAI開発ツールを積極的に活用し、チームの生産性向上に貢献しています。",
         skills: [
           { title: "iOSネイティブ・設計", items: ["Objective-C", "Swift", "UIKit", "Swift Package Manager (SPM)", "CocoaPods バイナリ化", "FMDB", "WebSocket", "JitsiSDK"], highlight: true },
-          { title: "クロスプラットフォーム・Web", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "JavaScript", "H5オフラインキャッシュ", "XMLミドルウェア", "JSP"], highlight: false },
-          { title: "自動化・AI開発ツール", items: ["Fastlane", "Jenkins", "Ruby", "Python", "C++連携", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
+          { title: "クロスプラットフォーム・モバイル", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "Android"], highlight: false },
+          { title: "Web・基盤連携", items: ["JavaScript", "H5オフラインキャッシュ", "C++連携", "XMLミドルウェア", "JSP"], highlight: false },
+          { title: "CI/CD・自動化・AI開発", items: ["Fastlane", "Jenkins", "Ruby", "Python", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
         ],
         experience: [
           {
@@ -1966,7 +1973,7 @@
             ${lang === "ja" ? `
               <div class="ja-meta-table">
                 <div class="ja-meta-cell"><span class="ja-meta-label">氏名</span>${d.name} (${d.subName})</div>
-                <div class="ja-meta-cell"><span class="ja-meta-label">年齢・性別</span>${d.personalMeta}</div>
+                <div class="ja-meta-cell"><span class="ja-meta-label">経験年数</span>${d.expYears}</div>
                 <div class="ja-meta-cell"><span class="ja-meta-label">現住所</span>${d.location}</div>
               </div>
             ` : ""}
