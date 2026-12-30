@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-locale="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heng Zhang (张恒) — Senior iOS & Mobile Architect</title>
+  <meta name="description" content="15+ years Senior iOS & Mobile Architect. Objective-C, Swift, HarmonyOS (ArkTS), Flutter (GetX), React Native, CocoaPods/SPM, Fastlane/Jenkins & AI-assisted engineering." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Heng Zhang (张恒) — Senior iOS & Mobile Architect" />
+  <meta property="og:description" content="15+ years mobile architecture & engineering experience (Alibaba, NetEase). iOS Native, HarmonyOS, Flutter, CI/CD & AI Tooling." />
+  <style>
+    :root {
+      --bg-page: #090d16;
+      --bg-surface: #0f1624;
+      --bg-card: #141d2f;
+      --bg-card-hover: #19243a;
+      --bg-pill: rgba(56, 189, 248, 0.1);
+      --bg-toolbar: rgba(15, 22, 36, 0.85);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(56, 189, 248, 0.35);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-green: #34d399;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Hiragino Kaku Gothic ProN", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --radius: 10px;
+      --shadow-card: 0 10px 30px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    html[data-theme="light"] {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: #f8fafc;
+      --bg-card-hover: #f1f5f9;
+      --bg-pill: rgba(2, 132, 199, 0.08);
+      --bg-toolbar: rgba(255, 255, 255, 0.88);
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --border-accent: rgba(2, 132, 199, 0.35);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-green: #059669;
+      --shadow-card: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    html[data-theme="light"] body {
+      background:
+        radial-gradient(900px 500px at 10% -5%, rgba(2, 132, 199, 0.06), transparent 60%),
+        radial-gradient(800px 500px at 95% 10%, rgba(79, 70, 229, 0.06), transparent 60%),
+        var(--bg-page);
+    }
+
+    html[data-theme="light"][data-locale="fr"] .sidebar-col {
+      background: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 500px at 10% -5%, rgba(56, 189, 248, 0.08), transparent 60%),
+        radial-gradient(800px 500px at 95% 10%, rgba(129, 140, 248, 0.08), transparent 60%),
+        var(--bg-page);
+      padding: 72px 20px 64px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s ease, opacity 0.15s ease;
+    }
+
+    a:hover {
+      color: #7dd3fc;
+      text-decoration: underline;
+    }
+
+    /* Top-right floating toolbar */
+    .toolbar {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      background: var(--bg-toolbar);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .lang-group {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .lang-btn.active {
+      color: #090d16;
+      background: var(--accent);
+      font-weight: 600;
+    }
+
+    .toolbar-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-subtle);
+      margin: 0 2px;
+    }
+
+    .print-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-accent);
+      background: var(--bg-pill);
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: rgba(56, 189, 248, 0.2);
+      color: #e0f2fe;
+    }
+
+    .print-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Main Container */
+    .resume-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .resume-shell::before {
+      content: "";
+      display: block;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-green));
+    }
+
+    .resume-inner {
+      padding: 40px 44px;
+    }
+
+    /* Header Styles */
+    .resume-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 28px;
+    }
+
+    .header-main {
+      flex: 1;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .name-title {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .furigana {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--bg-pill);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-accent);
+    }
+
+    .role-subtitle {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      margin-bottom: 14px;
+    }
+
+    .meta-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-item svg {
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .monogram-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.16));
+      border: 1px solid var(--border-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+      letter-spacing: 1px;
+    }
+
+    /* Section Commons */
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      margin-bottom: 14px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .summary-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .skill-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .skill-group-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-secondary);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .tag.highlight {
+      background: var(--bg-pill);
+      color: var(--accent);
+      border-color: var(--border-accent);
+    }
+
+    /* Experience & Projects */
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .entry-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      transition: border-color 0.15s ease;
+    }
+
+    .entry-card:hover {
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-bottom: 8px;
+    }
+
+    .entry-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .entry-org {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .entry-role {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent-2);
+      font-family: var(--font-mono);
+    }
+
+    .entry-period {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .entry-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .entry-sublabel {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-green);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin: 6px 0 6px;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 13.8px;
+      color: var(--text-secondary);
+    }
+
+    .bullet-list li::before {
+      content: "›";
+      position: absolute;
+      left: 2px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .metric-hl {
+      color: var(--accent-green);
+      font-weight: 600;
+      font-family: var(--font-mono);
+      font-size: 0.95em;
+    }
+
+    /* Compact Info Rows (Education / Certs / Languages / Hobbies) */
+    .two-col-mini {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .mini-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .edu-item + .edu-item {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .edu-school {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 14.5px;
+    }
+
+    .edu-detail {
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       CULTURE-SPECIFIC LAYOUT ADAPTATIONS
+       ===================================================================== */
+
+    /* 1. ENGLISH (US/UK): Clean single-column ATS impact-first, no monogram/age */
+    [data-locale="en"] .resume-shell {
+      max-width: 880px;
+    }
+    [data-locale="en"] .monogram-badge {
+      display: none;
+    }
+    [data-locale="en"] .entry-card {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: 0;
+      padding: 0 0 16px 0;
+    }
+    [data-locale="en"] .entry-card:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* 2. FRENCH (FR): European 2-column sidebar-left layout */
+    [data-locale="fr"] .layout-grid {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    [data-locale="fr"] .sidebar-col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      background: rgba(20, 29, 47, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    [data-locale="fr"] .sidebar-col .skills-grid {
+      grid-template-columns: 1fr;
+    }
+    [data-locale="fr"] .sidebar-col .skill-group,
+    [data-locale="fr"] .sidebar-col .mini-card {
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+    [data-locale="fr"] .sidebar-col .section {
+      margin-bottom: 0;
+    }
+
+    /* 3. GERMAN (DE): Tabellarischer Lebenslauf (Left date column, Right details) */
+    [data-locale="de"] .entry-card {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    [data-locale="de"] .entry-head {
+      display: contents;
+    }
+    [data-locale="de"] .entry-period {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+      padding-top: 3px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    [data-locale="de"] .entry-title-wrap,
+    [data-locale="de"] .entry-body {
+      grid-column: 2;
+    }
+    [data-locale="de"] .de-edu-row {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 16px;
+    }
+
+    /* 4. JAPANESE (JA): 履歴書 / 職務経歴書 precision bordered grid */
+    [data-locale="ja"] .resume-inner {
+      padding: 36px 40px;
+    }
+    [data-locale="ja"] .ja-meta-table {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    [data-locale="ja"] .ja-meta-cell {
+      padding: 8px 12px;
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px;
+    }
+    [data-locale="ja"] .ja-meta-cell:nth-child(3n) {
+      border-right: none;
+    }
+    [data-locale="ja"] .ja-meta-label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-bottom: 2px;
+    }
+    [data-locale="ja"] .entry-card {
+      border-radius: 4px;
+      border-left: 3px solid var(--accent-2);
+    }
+
+    /* 5. SPANISH (ES): Clean modern two-column top accent + balanced cards */
+    [data-locale="es"] .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 26px;
+      align-items: start;
+    }
+    [data-locale="es"] .sidebar-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    [data-locale="es"] .sidebar-col .skills-grid {
+      grid-template-columns: 1fr;
+    }
+
+    /* Footer */
+    .resume-footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      body {
+        padding: 68px 12px 40px;
+      }
+      .resume-inner {
+        padding: 24px 20px;
+      }
+      .toolbar {
+        right: 12px;
+        left: 12px;
+        justify-content: space-between;
+        overflow-x: auto;
+      }
+      [data-locale="fr"] .layout-grid,
+      [data-locale="es"] .layout-grid,
+      [data-locale="de"] .entry-card,
+      [data-locale="de"] .de-edu-row,
+      [data-locale="ja"] .ja-meta-table {
+        grid-template-columns: 1fr;
+      }
+      [data-locale="de"] .entry-period,
+      [data-locale="de"] .entry-title-wrap,
+      [data-locale="de"] .entry-body {
+        grid-column: 1;
+        grid-row: auto;
+      }
+      .monogram-badge {
+        display: none;
+      }
+    }
+
+    /* =====================================================================
+       PRINT / PDF EXPORT STYLES (Crisp A4 Light Paper)
+       ===================================================================== */
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm 14mm;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        font-size: 10pt;
+      }
+
+      .toolbar,
+      .resume-footer {
+        display: none !important;
+      }
+
+      .resume-shell {
+        max-width: 100% !important;
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+
+      .resume-shell::before {
+        height: 2px;
+      }
+
+      .resume-inner {
+        padding: 6px 0 !important;
+      }
+
+      .resume-header {
+        border-bottom-color: #cbd5e1 !important;
+        margin-bottom: 14px !important;
+        padding-bottom: 12px !important;
+      }
+
+      .name-title {
+        color: #0f172a !important;
+        font-size: 20pt !important;
+      }
+
+      .role-subtitle,
+      .section-title,
+      a {
+        color: #0369a1 !important;
+      }
+
+      .meta-list,
+      .summary-box,
+      .bullet-list li,
+      .edu-detail,
+      .entry-desc {
+        color: #334155 !important;
+      }
+
+      .entry-org,
+      .edu-school,
+      .skill-group-title {
+        color: #0f172a !important;
+      }
+
+      .entry-role {
+        color: #4338ca !important;
+      }
+
+      .entry-period,
+      .ja-meta-label {
+        color: #475569 !important;
+      }
+
+      .metric-hl {
+        color: #047857 !important;
+      }
+
+      .summary-box,
+      .entry-card,
+      .skill-group,
+      .mini-card,
+      [data-locale="fr"] .sidebar-col {
+        background: #ffffff !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+
+      .tag {
+        background: #f1f5f9 !important;
+        color: #1e293b !important;
+        border-color: #cbd5e1 !important;
+      }
+
+      .tag.highlight {
+        background: #e0f2fe !important;
+        color: #0369a1 !important;
+        border-color: #7dd3fc !important;
+      }
+
+      .monogram-badge {
+        background: #f1f5f9 !important;
+        color: #0369a1 !important;
+        border-color: #94a3b8 !important;
+      }
+
+      .section {
+        margin-bottom: 14px !important;
+      }
+
+      .entry-card,
+      .skill-group,
+      .mini-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top-Right Controls -->
+  <div class="toolbar" role="navigation" aria-label="Language and export controls">
+    <div class="lang-group" id="langGroup">
+      <button class="lang-btn" data-lang="zh" title="中文">中文</button>
+      <button class="lang-btn" data-lang="en" title="English">EN</button>
+      <button class="lang-btn" data-lang="fr" title="Français">FR</button>
+      <button class="lang-btn" data-lang="es" title="Español">ES</button>
+      <button class="lang-btn" data-lang="de" title="Deutsch">DE</button>
+      <button class="lang-btn" data-lang="ja" title="日本語">日本語</button>
+    </div>
+    <div class="toolbar-divider"></div>
+    <button class="lang-btn" id="themeBtn" type="button" title="Toggle Light / Dark Theme" aria-label="Toggle theme">☀️</button>
+    <button class="print-btn" id="printBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      <span id="printLabel">PDF</span>
+    </button>
+  </div>
+
+  <!-- Resume Root -->
+  <main class="resume-shell">
+    <div class="resume-inner" id="resumeRoot"></div>
+  </main>
+
+  <script>
+    const ICONS = {
+      mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+      github: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>',
+      pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+      briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+      user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
+    };
+
+    const DATA = {
+      zh: {
+        htmlLang: "zh-CN",
+        docTitle: "张恒 (Heng Zhang) - 资深 iOS / 移动端架构师",
+        printBtn: "打印 / 导出 PDF",
+        name: "张恒",
+        subName: "Heng Zhang",
+        role: "资深 iOS 开发工程师 / 移动端架构师",
+        location: "中国 · 武汉",
+        expYears: "15 年研发经验",
+        personalMeta: "男 · 36岁",
+        labels: {
+          summary: "个人优势",
+          skills: "核心技能",
+          experience: "工作经历",
+          projects: "项目经历",
+          education: "教育背景",
+          languages: "语言与证书",
+          hobbies: "个人爱好",
+          content: "工作内容",
+          impact: "核心业绩"
+        },
+        summary: "15 年资深移动端研发与架构经验，曾就职于阿里巴巴、网易等一线互联网大厂，具备大型 App 组件化/二进制工程体系建设及团队管理经验。精通 iOS 原生开发（Objective-C / Swift），具备 React Native 纯原生重构、HarmonyOS（ArkTS）及 Flutter 跨端落地能力；熟练使用 Ruby、Python 编写工程化自动化脚本，并深度运用 Cursor、GitHub Copilot、Codex、Antigravity 等 AI 编码工具持续提升团队研发效能。",
+        skills: [
+          { title: "iOS 原生核心", items: ["Objective-C", "Swift", "UIKit", "Swift Package Manager (SPM)", "CocoaPods 组件化/二进制", "FMDB", "WebSocket", "JitsiSDK"], highlight: true },
+          { title: "跨端与前端", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "JavaScript", "H5 离线包", "XML 跨平台中间件", "JSP"], highlight: false },
+          { title: "工程化与 AI 提效", items: ["Fastlane", "Jenkins", "Ruby 自动化脚本", "Python", "C++ 联调", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
+        ],
+        experience: [
+          {
+            org: "湖北盛天网络技术股份有限公司",
+            role: "iOS 开发工程师",
+            period: "2022.06 - 至今",
+            bullets: [
+              "负责公司内部 IM 工具「鱼塘」的需求开发、公司数据 SDK 功能迭代，以及鸿蒙版本鱼塘（内部企业分发）的功能开发（ArkTS 本地数据存储、Socket 通信、消息渲染、Web 与 Native 桥接通信及推送功能）；同时承接鱼塘 Android 端代码维护与迭代。",
+              "使用 Flutter (GetX) 跨端开发并上线海外 AI 音视频应用 <strong>FlyU</strong> 与 <strong>MBM (MakeBestMusic)</strong>（已上架 Google Play 与 Apple App Store），并搭建 Fastlane + Jenkins 自动化打包上传流水线。"
+            ],
+            impacts: [
+              "从 0 到 1 将原 React Native 版本鱼塘全部重构为纯原生体验，持续迭代并成功上线鸿蒙版本。",
+              "主导稳定性治理，将鱼塘 IM 崩溃率降至 <span class='metric-hl'>万次启动仅 1 次崩溃</span>（< 0.01%）。"
+            ]
+          },
+          {
+            org: "斑马网络技术有限公司",
+            role: "JavaScript 开发工程师",
+            period: "2021.11 - 2022.04",
+            bullets: [
+              "负责阿里 OS 车机系统 UI 中间层（CAF 层基础控件，类似于 iOS 的 UIKit 框架层，不直接面向终端用户）的问题排查、维护与优化。",
+              "支持上层业务方开发，按需求持续改进基础控件能力，并与底层 C++ 团队进行跨层问题联调。"
+            ]
+          },
+          {
+            org: "阿里巴巴",
+            role: "iOS 工程师",
+            period: "2019.01 - 2021.10",
+            bullets: [
+              "负责「考拉海淘」日常业务开发、性能优化与组件化架构演进。"
+            ],
+            impacts: [
+              "使用 CocoaPods 将各业务模块拆分并实现二进制组件化集成，编译时间由 <span class='metric-hl'>15 分钟以上降至 5 分钟以内</span>。",
+              "通过 Ruby 脚本实现自动化资源拆分及 XIB 使用检测等工程化工具，提升团队交付质量。"
+            ]
+          },
+          {
+            org: "网易传媒(北京)科技有限公司",
+            role: "iOS 高级开发工程师",
+            period: "2017.10 - 2018.12",
+            bullets: [
+              "负责「网易薄荷直播」核心业务研发与版本迭代。",
+              "引入 H5 离线包方案显著提升 Web 页面加载速度。",
+              "为公司其他核心产品（如网易新闻等）提供嵌入式直播 SDK。",
+              "主导业务模块 CocoaPods 组件化拆分。"
+            ]
+          },
+          {
+            org: "微吼时代有限公司",
+            role: "iOS Leader",
+            period: "2015.07 - 2017.08",
+            bullets: [
+              "负责移动端技术解决方案制定，带领 <span class='metric-hl'>3 人移动团队</span> 进行技术调研与核心开发，主导「盟主直播」App 研发上线。"
+            ]
+          },
+          {
+            org: "武汉思创信息系统有限公司",
+            role: "iOS 开发工程师",
+            period: "2011.01 - 2015.07",
+            bullets: [
+              "负责公司部分 JSP 网页管理后台的开发与维护。",
+              "负责公司跨平台中间件研发（基于 XML 配置运行于 iOS / Android 双端）。",
+              "负责为政府部门定制的 OA 及门户网站等移动 App 开发。"
+            ]
+          }
+        ],
+        projects: [
+          {
+            org: "鱼塘 IM",
+            role: "iOS 端独立开发",
+            period: "2022.06 - 至今",
+            desc: "公司内部 IM 协同软件，涵盖聊天（群聊、单聊、群密聊、单密聊）、音视频会议（JitsiSDK）、日程、预定会议室、待办收藏及 SaaS 工作台等。",
+            impacts: [
+              "独立完成原有 RN 工程纯原生化重构（WebSocket、FMDB 数据库、消息同步与存储），打破性能瓶颈，崩溃率降至 <span class='metric-hl'>万次启动 1 次</span>。",
+              "输出完整业务文档与接口规范，为安卓端逐步同步原生化奠定坚实基础。"
+            ]
+          },
+          {
+            org: "FlyU — AI Music Video",
+            role: "Flutter 跨端开发",
+            period: "2026.07 - 2026.10",
+            desc: "基于 Flutter (GetX) 打造的海外 AI 音乐视频创作应用，已正式上架双端商店：<a href='https://apps.apple.com/us/app/flyu-ai-music-video/id6785462381' target='_blank' rel='noopener'>App Store ↗</a> · <a href='https://play.google.com/store/apps/details?id=com.flyu.aos' target='_blank' rel='noopener'>Google Play ↗</a>",
+            impacts: [
+              "负责核心业务模块研发与双端一致性体验优化，通过 Fastlane + Jenkins 实现自动化打包与商店提审发布。"
+            ]
+          },
+          {
+            org: "MBM (MakeBestMusic)",
+            role: "Flutter 跨端开发",
+            period: "2025.12 - 2026.02",
+            desc: "基于 Flutter (GetX) 打造的海外 AI 音乐创作应用，已上架双端商店：<a href='https://apps.apple.com/us/app/makebestmusic-ai-music/id6755950559' target='_blank' rel='noopener'>App Store ↗</a> · <a href='https://play.google.com/store/apps/details?id=com.mbm.aos' target='_blank' rel='noopener'>Google Play ↗</a>",
+            impacts: [
+              "主导早期核心版本架构搭建、核心功能开发与 Fastlane/Jenkins 自动化发布上线，后续版本顺利交接由其他同事维护。"
+            ]
+          },
+          {
+            org: "考拉海淘",
+            role: "高级工程师",
+            period: "2019.01 - 2021.10",
+            desc: "大型跨境电商购物平台 App。",
+            impacts: [
+              "负责个人中心及账号体系登录等核心模块开发，保障高并发场景下的稳定迭代。",
+              "推进整体 App 模块化拆分及二进制组件化集成发布，编译耗时从 <span class='metric-hl'>15+ 分钟缩短至 5 分钟以内</span>。",
+              "顺利完成网易账号体系（URS）向阿里账号体系（Havana）的平稳过渡迁移。"
+            ]
+          },
+          {
+            org: "网易薄荷直播",
+            role: "高级开发工程师",
+            period: "2017.10 - 2018.12",
+            desc: "网易传媒旗下绿色泛娱乐直播平台。",
+            impacts: [
+              "负责直播核心业务组件化开发、SDK 封装及日常版本高效迭代。"
+            ]
+          }
+        ],
+        education: [
+          { school: "武汉理工大学继续教育学院", degree: "本科 · 计算机科学与技术", period: "2018 - 2023" },
+          { school: "武汉职业技术学院", degree: "大专 · 游戏软件", period: "2008 - 2011" }
+        ],
+        languages: [
+          "中文：母语",
+          "英语：大学英语四级（CET-4），熟练阅读英文技术文档与资料"
+        ],
+        hobbies: "摄影（风光与人文纪实）",
+        footerNote: "已针对中文阅读习惯优化布局 · 支持浏览器语言自适应"
+      },
+
+      en: {
+        htmlLang: "en",
+        docTitle: "Heng Zhang — Senior iOS & Mobile Architect",
+        printBtn: "Print / PDF",
+        name: "Heng Zhang",
+        subName: "",
+        role: "Senior iOS Engineer & Mobile Architect",
+        location: "Wuhan, China",
+        expYears: "15+ Years Experience",
+        personalMeta: "",
+        labels: {
+          summary: "Professional Summary",
+          skills: "Technical Skills",
+          experience: "Professional Experience",
+          projects: "Selected Projects",
+          education: "Education",
+          languages: "Languages & Certifications",
+          hobbies: "Interests",
+          impact: "Key Impact"
+        },
+        summary: "Senior Mobile Architect & iOS Engineer with 15+ years of experience delivering high-scale consumer and enterprise applications at Alibaba, NetEase, and leading tech firms. Deep expertise in native iOS (Objective-C / Swift), large-scale CocoaPods binary modularization, React Native-to-native rewrites, and cross-platform delivery (HarmonyOS ArkTS, Flutter). Proficient in Ruby/Python build automation and leveraging modern AI engineering tools (Cursor, GitHub Copilot, Codex, Antigravity) to accelerate delivery.",
+        skills: [
+          { title: "iOS Native & Architecture", items: ["Objective-C", "Swift", "UIKit", "Swift Package Manager (SPM)", "CocoaPods (Binary Modularization)", "FMDB", "WebSocket", "JitsiSDK"], highlight: true },
+          { title: "Cross-Platform & Web", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "JavaScript", "H5 Offline Caching", "XML Middleware", "JSP"], highlight: false },
+          { title: "Automation & AI Tooling", items: ["Fastlane", "Jenkins", "Ruby", "Python", "C++ Integration", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
+        ],
+        experience: [
+          {
+            org: "Hubei Shengtian Network Technology Co., Ltd.",
+            role: "Senior iOS Engineer",
+            period: "Jun 2022 – Present",
+            bullets: [
+              "Lead iOS development for internal enterprise IM platform 'Yutang', company data SDK iterations, and the internally distributed HarmonyOS edition (ArkTS local storage, Socket communication, message rendering, Web-Native bridge & push notifications); also took over Android client maintenance and iterations for Yutang.",
+              "Built and shipped two Flutter (GetX) cross-platform AI apps — <strong>FlyU</strong> and <strong>MBM (MakeBestMusic)</strong> — on Google Play and Apple App Store, powered by Fastlane & Jenkins CI/CD automation.",
+              "Rebuilt the legacy React Native IM client into a 100% native iOS app from scratch and reduced crash rate to <span class='metric-hl'>1 crash per 10,000 launches</span> (< 0.01%)."
+            ]
+          },
+          {
+            org: "Banma Network Technology Co., Ltd. (Alibaba Auto)",
+            role: "JavaScript Engineer",
+            period: "Nov 2021 – Apr 2022",
+            bullets: [
+              "Maintained and troubleshot the UI middleware framework layer (CAF layer, analogous to iOS UIKit, non-user-facing) for the AliOS automotive cockpit system.",
+              "Supported upper-layer feature teams by optimizing core UI components and debugging cross-layer issues with underlying C++ teams."
+            ]
+          },
+          {
+            org: "Alibaba Group (Kaola)",
+            role: "iOS Engineer",
+            period: "Jan 2019 – Oct 2021",
+            bullets: [
+              "Engineered core e-commerce features, performance optimizations, and modular architecture for Kaola Global Shopping.",
+              "Split monolithic business modules into binary CocoaPods frameworks, slashing build times from <span class='metric-hl'>15+ min to under 5 min</span>.",
+              "Built Ruby automation scripts for asset splitting and XIB usage auditing across engineering teams."
+            ]
+          },
+          {
+            org: "NetEase Media (Beijing) Co., Ltd.",
+            role: "Senior iOS Engineer",
+            period: "Oct 2017 – Dec 2018",
+            bullets: [
+              "Led mobile feature development for NetEase Bohe Live streaming platform and modularized business components via CocoaPods.",
+              "Accelerated in-app web loading using H5 offline packages and delivered embeddable live-streaming SDKs for NetEase News and sister apps."
+            ]
+          },
+          {
+            org: "Vhall Era Co., Ltd.",
+            role: "iOS Team Lead",
+            period: "Jul 2015 – Aug 2017",
+            bullets: [
+              "Defined mobile technical architecture, led a <span class='metric-hl'>3-engineer mobile team</span> on R&D, and delivered the Mengzhu Live app."
+            ]
+          },
+          {
+            org: "Wuhan Sichuang Information System Co., Ltd.",
+            role: "iOS Engineer",
+            period: "Jan 2011 – Jul 2015",
+            bullets: [
+              "Built an XML-driven cross-platform mobile middleware running on both iOS and Android.",
+              "Developed custom government OA/portal mobile apps and JSP web administration backends."
+            ]
+          }
+        ],
+        projects: [
+          {
+            org: "Yutang Enterprise IM",
+            role: "Sole iOS Developer",
+            period: "Jun 2022 – Present",
+            desc: "Enterprise collaboration suite featuring encrypted/group messaging, JitsiSDK A/V conferencing, calendar, room booking, to-do collections, and SaaS workbench.",
+            impacts: [
+              "Executed full native rewrite from React Native using WebSocket & FMDB, cutting crash rate to <span class='metric-hl'>1 in 10,000 launches</span>.",
+              "Authored API & business specs that paved the way for Android's subsequent native migration."
+            ]
+          },
+          {
+            org: "FlyU — AI Music Video",
+            role: "Flutter Cross-Platform Developer",
+            period: "Jul 2026 – Oct 2026",
+            desc: "Flutter (GetX) AI music-video creation app live on <a href='https://apps.apple.com/us/app/flyu-ai-music-video/id6785462381' target='_blank' rel='noopener'>App Store ↗</a> · <a href='https://play.google.com/store/apps/details?id=com.flyu.aos' target='_blank' rel='noopener'>Google Play ↗</a>.",
+            impacts: [
+              "Delivered core cross-platform features and automated iOS/Android build & store release pipelines using Fastlane and Jenkins."
+            ]
+          },
+          {
+            org: "MBM (MakeBestMusic)",
+            role: "Flutter Cross-Platform Developer",
+            period: "Dec 2025 – Feb 2026",
+            desc: "Flutter (GetX) AI music creation app live on <a href='https://apps.apple.com/us/app/makebestmusic-ai-music/id6755950559' target='_blank' rel='noopener'>App Store ↗</a> · <a href='https://play.google.com/store/apps/details?id=com.mbm.aos' target='_blank' rel='noopener'>Google Play ↗</a>.",
+            impacts: [
+              "Architected initial core features and Fastlane/Jenkins automated store releases; smoothly handed over subsequent maintenance to teammates."
+            ]
+          },
+          {
+            org: "Kaola Global Shopping",
+            role: "Senior Engineer",
+            period: "Jan 2019 – Oct 2021",
+            desc: "High-traffic cross-border e-commerce iOS application.",
+            impacts: [
+              "Owned User Center & Authentication modules; completed zero-downtime migration from NetEase URS to Alibaba Havana account system.",
+              "Drove binary CocoaPods modularization, reducing CI/local build times from <span class='metric-hl'>15+ min to < 5 min</span>."
+            ]
+          },
+          {
+            org: "NetEase Bohe Live",
+            role: "Senior Developer",
+            period: "Oct 2017 – Dec 2018",
+            desc: "Live streaming platform by NetEase Media.",
+            impacts: [
+              "Delivered modular live-streaming components and rapid product iterations."
+            ]
+          }
+        ],
+        education: [
+          { school: "Wuhan University of Technology (Continuing Education)", degree: "B.S. in Computer Science and Technology", period: "2018 – 2023" },
+          { school: "Wuhan Polytechnic", degree: "Associate Degree in Game Software", period: "2008 – 2011" }
+        ],
+        languages: [
+          "Chinese: Native",
+          "English: CET-4 (Proficient in reading technical documentation)"
+        ],
+        hobbies: "Photography",
+        footerNote: "ATS-friendly single-column layout · Auto-adapted for English conventions"
+      },
+
+      fr: {
+        htmlLang: "fr",
+        docTitle: "Heng Zhang — Architecte Mobile & Ingénieur iOS Senior",
+        printBtn: "Imprimer / PDF",
+        name: "Heng Zhang",
+        subName: "张恒",
+        role: "Ingénieur iOS Senior & Architecte Mobile",
+        location: "Wuhan, Chine",
+        expYears: "15 ans d'expérience",
+        personalMeta: "36 ans",
+        labels: {
+          summary: "Profil",
+          skills: "Compétences",
+          experience: "Expériences professionnelles",
+          projects: "Projets clés",
+          education: "Formation",
+          languages: "Langues & Certifications",
+          hobbies: "Centres d'intérêt",
+          impact: "Réalisations"
+        },
+        summary: "Ingénieur iOS Senior et Architecte Mobile fort de 15 ans d'expérience au sein de leaders technologiques tels qu'Alibaba et NetEase. Expert en développement natif iOS (Objective-C / Swift), modularisation binaire CocoaPods, refonte native depuis React Native et développement multiplateforme (HarmonyOS ArkTS, Flutter). Maîtrise de l'automatisation (Ruby, Python) et des outils d'ingénierie assistée par IA (Cursor, GitHub Copilot, Codex, Antigravity).",
+        skills: [
+          { title: "iOS Natif & Architecture", items: ["Objective-C", "Swift", "UIKit", "Swift Package Manager (SPM)", "CocoaPods Binaire", "FMDB", "WebSocket", "JitsiSDK"], highlight: true },
+          { title: "Multiplateforme & Web", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "JavaScript", "H5 Hors-ligne", "XML", "JSP"], highlight: false },
+          { title: "Outillage & IA", items: ["Fastlane", "Jenkins", "Ruby", "Python", "C++", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
+        ],
+        experience: [
+          {
+            org: "Hubei Shengtian Network Technology",
+            role: "Ingénieur iOS Senior",
+            period: "06/2022 – Présent",
+            bullets: [
+              "Développement de la messagerie interne « Yutang », du SDK de données, de la version HarmonyOS (stockage local, communication Socket, rendu des messages, pont Web-Native et notifications push) et reprise de la maintenance Android.",
+              "Développement Flutter (GetX) et automatisation CI/CD (Fastlane, Jenkins) pour les applications IA <strong>FlyU</strong> et <strong>MBM (MakeBestMusic)</strong> sur Google Play & App Store.",
+              "Refonte complète de React Native vers du 100 % natif iOS, réduisant le taux de crash à <span class='metric-hl'>1 pour 10 000 lancements</span> (< 0,01 %)."
+            ]
+          },
+          {
+            org: "Banma Network Technology (AliOS)",
+            role: "Ingénieur JavaScript",
+            period: "11/2021 – 04/2022",
+            bullets: [
+              "Maintenance et résolution d'incidents sur la couche middleware UI (couche CAF, analogue à UIKit sur iOS, sans interaction directe utilisateur) pour le système embarqué AliOS.",
+              "Support aux équipes applicatives et débogage conjoint avec les équipes C++."
+            ]
+          },
+          {
+            org: "Alibaba Group (Kaola)",
+            role: "Ingénieur iOS",
+            period: "01/2019 – 10/2021",
+            bullets: [
+              "Développement produit, optimisation des performances et modularisation pour l'application e-commerce Kaola.",
+              "Migration vers des modules binaires CocoaPods : temps de compilation réduit de <span class='metric-hl'>15+ min à moins de 5 min</span>.",
+              "Scripts Ruby d'automatisation pour le découpage des ressources et la détection XIB."
+            ]
+          },
+          {
+            org: "NetEase Media (Pékin)",
+            role: "Ingénieur iOS Senior",
+            period: "10/2017 – 12/2018",
+            bullets: [
+              "Développement de la plateforme de streaming NetEase Bohe Live et modularisation CocoaPods.",
+              "Accélération du chargement Web via paquets H5 hors-ligne et intégration du SDK Live dans NetEase News."
+            ]
+          },
+          {
+            org: "Vhall Era Co., Ltd.",
+            role: "Tech Lead iOS",
+            period: "07/2015 – 08/2017",
+            bullets: [
+              "Conception d'architecture mobile et encadrement d'une <span class='metric-hl'>équipe de 3 développeurs</span> sur l'application Mengzhu Live."
+            ]
+          },
+          {
+            org: "Wuhan Sichuang Information System",
+            role: "Ingénieur iOS",
+            period: "01/2011 – 07/2015",
+            bullets: [
+              "Création d'un middleware multiplateforme piloté par XML (iOS / Android), d'applications OA gouvernementales et de back-offices JSP."
+            ]
+          }
+        ],
+        projects: [
+          {
+            org: "Yutang IM",
+            role: "Développeur iOS Principal",
+            period: "06/2022 – Présent",
+            desc: "Suite collaborative interne (messagerie chiffrée, visioconférence JitsiSDK, agenda, salles, tâches, SaaS).",
+            impacts: [
+              "Refonte native complète (WebSocket, FMDB) abaissant le taux de crash à <span class='metric-hl'>1 / 10 000 lancements</span>.",
+              "Documentation complète des API facilitant la migration native d'Android."
+            ]
+          },
+          {
+            org: "FlyU — AI Music Video",
+            role: "Développeur Flutter",
+            period: "07/2026 – 10/2026",
+            desc: "Application vidéo musicale IA sous Flutter (GetX) publiée sur <a href='https://apps.apple.com/us/app/flyu-ai-music-video/id6785462381' target='_blank' rel='noopener'>App Store ↗</a> · <a href='https://play.google.com/store/apps/details?id=com.flyu.aos' target='_blank' rel='noopener'>Google Play ↗</a>.",
+            impacts: [
+              "Développement des fonctionnalités clés et déploiement automatisé via Fastlane et Jenkins."
+            ]
+          },
+          {
+            org: "MBM (MakeBestMusic)",
+            role: "Développeur Flutter",
+            period: "12/2025 – 02/2026",
+            desc: "Application musicale IA sous Flutter (GetX) publiée sur <a href='https://apps.apple.com/us/app/makebestmusic-ai-music/id6755950559' target='_blank' rel='noopener'>App Store ↗</a> · <a href='https://play.google.com/store/apps/details?id=com.mbm.aos' target='_blank' rel='noopener'>Google Play ↗</a>.",
+            impacts: [
+              "Architecture initiale, lancement sur les stores via Fastlane/Jenkins, puis passation de la maintenance."
+            ]
+          },
+          {
+            org: "Kaola Global Shopping",
+            role: "Ingénieur Senior",
+            period: "01/2019 – 10/2021",
+            desc: "Plateforme e-commerce transfrontalière.",
+            impacts: [
+              "Migration fluide du système de compte NetEase (URS) vers Alibaba (Havana) et modularisation binaire (<span class='metric-hl'>15+ min → < 5 min</span>)."
+            ]
+          },
+          {
+            org: "NetEase Bohe Live",
+            role: "Ingénieur Senior",
+            period: "10/2017 – 12/2018",
+            desc: "Plateforme de streaming vidéo en direct.",
+            impacts: [
+              "Développement modulaire et livraisons itératives continues."
+            ]
+          }
+        ],
+        education: [
+          { school: "Université de Technologie de Wuhan (Formation continue)", degree: "Licence en Informatique", period: "2018 – 2023" },
+          { school: "Wuhan Polytechnic", degree: "DUT / BTS Logiciels de Jeu", period: "2008 – 2011" }
+        ],
+        languages: [
+          "Chinois : Langue maternelle",
+          "Anglais : Niveau B1 / CET-4 (Lecture technique courante)"
+        ],
+        hobbies: "Photographie",
+        footerNote: "Mise en page européenne à deux colonnes · Adapté au format CV français"
+      },
+
+      es: {
+        htmlLang: "es",
+        docTitle: "Heng Zhang — Arquitecto Móvil e Ingeniero iOS Senior",
+        printBtn: "Imprimir / PDF",
+        name: "Heng Zhang",
+        subName: "张恒",
+        role: "Ingeniero iOS Senior y Arquitecto Móvil",
+        location: "Wuhan, China",
+        expYears: "15 años de experiencia",
+        personalMeta: "36 años",
+        labels: {
+          summary: "Perfil Profesional",
+          skills: "Habilidades Técnicas",
+          experience: "Experiencia Laboral",
+          projects: "Proyectos Destacados",
+          education: "Formación Académica",
+          languages: "Idiomas y Certificaciones",
+          hobbies: "Intereses",
+          impact: "Logros"
+        },
+        summary: "Ingeniero iOS Senior y Arquitecto Móvil con 15 años de experiencia en empresas líderes como Alibaba y NetEase. Especializado en desarrollo nativo iOS (Objective-C / Swift), modularización binaria con CocoaPods, migración nativa desde React Native y soluciones multiplataforma (HarmonyOS ArkTS, Flutter). Experto en automatización con Ruby/Python y herramientas de desarrollo con IA (Cursor, GitHub Copilot, Codex, Antigravity).",
+        skills: [
+          { title: "iOS Nativo y Arquitectura", items: ["Objective-C", "Swift", "UIKit", "Swift Package Manager (SPM)", "CocoaPods Binario", "FMDB", "WebSocket", "JitsiSDK"], highlight: true },
+          { title: "Multiplataforma y Web", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "JavaScript", "H5 Offline", "XML", "JSP"], highlight: false },
+          { title: "Automatización e IA", items: ["Fastlane", "Jenkins", "Ruby", "Python", "C++", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
+        ],
+        experience: [
+          {
+            org: "Hubei Shengtian Network Technology",
+            role: "Ingeniero iOS Senior",
+            period: "06/2022 – Actualidad",
+            bullets: [
+              "Desarrollo de la app corporativa «Yutang», SDK de datos, edición interna HarmonyOS (almacenamiento local, Socket, renderizado de mensajes, puente Web-Native y notificaciones push) y mantenimiento del cliente Android.",
+              "Desarrollo en Flutter (GetX) y automatización CI/CD (Fastlane, Jenkins) para <strong>FlyU</strong> y <strong>MBM (MakeBestMusic)</strong> en Google Play y App Store.",
+              "Reescritura completa de React Native a iOS 100 % nativo, reduciendo los fallos a <span class='metric-hl'>1 por cada 10 000 inicios</span> (< 0,01 %)."
+            ]
+          },
+          {
+            org: "Banma Network Technology (AliOS)",
+            role: "Ingeniero JavaScript",
+            period: "11/2021 – 04/2022",
+            bullets: [
+              "Mantenimiento y resolución de incidencias en la capa intermedia de UI (capa CAF, análoga a UIKit en iOS, sin interacción directa con el usuario) en AliOS y depuración con C++."
+            ]
+          },
+          {
+            org: "Alibaba Group (Kaola)",
+            role: "Ingeniero iOS",
+            period: "01/2019 – 10/2021",
+            bullets: [
+              "Desarrollo y optimización de la app de comercio electrónico Kaola.",
+              "Modularización binaria con CocoaPods: reducción del tiempo de compilación de <span class='metric-hl'>más de 15 min a menos de 5 min</span>.",
+              "Automatización con scripts Ruby para división de recursos y auditoría de archivos XIB."
+            ]
+          },
+          {
+            org: "NetEase Media (Pekín)",
+            role: "Ingeniero iOS Senior",
+            period: "10/2017 – 12/2018",
+            bullets: [
+              "Desarrollo de NetEase Bohe Live, aceleración web mediante paquetes H5 offline, SDK de transmisión para NetEase News y modularización CocoaPods."
+            ]
+          },
+          {
+            org: "Vhall Era Co., Ltd.",
+            role: "Líder Técnico iOS",
+            period: "07/2015 – 08/2017",
+            bullets: [
+              "Arquitectura técnica móvil y dirección de un <span class='metric-hl'>equipo de 3 personas</span> para el desarrollo de la app Mengzhu Live."
+            ]
+          },
+          {
+            org: "Wuhan Sichuang Information System",
+            role: "Ingeniero iOS",
+            period: "01/2011 – 07/2015",
+            bullets: [
+              "Middleware multiplataforma basado en XML (iOS/Android), aplicaciones gubernamentales OA y paneles de gestión JSP."
+            ]
+          }
+        ],
+        projects: [
+          {
+            org: "Yutang IM",
+            role: "Desarrollador iOS Único",
+            period: "06/2022 – Actualidad",
+            desc: "Mensajería interna, videollamadas (JitsiSDK), calendario, reserva de salas, tareas y entorno SaaS.",
+            impacts: [
+              "Migración nativa completa (WebSocket, FMDB) logrando <span class='metric-hl'>1 fallo por 10 000 inicios</span> y base documental para la migración de Android."
+            ]
+          },
+          {
+            org: "FlyU — AI Music Video",
+            role: "Desarrollador Flutter",
+            period: "07/2026 – 10/2026",
+            desc: "App de creación de videos musicales con IA en Flutter (GetX) publicada en <a href='https://apps.apple.com/us/app/flyu-ai-music-video/id6785462381' target='_blank' rel='noopener'>App Store ↗</a> · <a href='https://play.google.com/store/apps/details?id=com.flyu.aos' target='_blank' rel='noopener'>Google Play ↗</a>.",
+            impacts: [
+              "Desarrollo de funcionalidades clave y despliegue automatizado con Fastlane y Jenkins."
+            ]
+          },
+          {
+            org: "MBM (MakeBestMusic)",
+            role: "Desarrollador Flutter",
+            period: "12/2025 – 02/2026",
+            desc: "App de creación musical con IA en Flutter (GetX) publicada en <a href='https://apps.apple.com/us/app/makebestmusic-ai-music/id6755950559' target='_blank' rel='noopener'>App Store ↗</a> · <a href='https://play.google.com/store/apps/details?id=com.mbm.aos' target='_blank' rel='noopener'>Google Play ↗</a>.",
+            impacts: [
+              "Arquitectura inicial, publicación automatizada con Fastlane/Jenkins y traspaso de mantenimiento posterior."
+            ]
+          },
+          {
+            org: "Kaola Global Shopping",
+            role: "Ingeniero Senior",
+            period: "01/2019 – 10/2021",
+            desc: "Plataforma de comercio electrónico transfronterizo.",
+            impacts: [
+              "Migración fluida de cuentas URS a Alibaba Havana y compilación modular binaria (<span class='metric-hl'>15+ min → < 5 min</span>)."
+            ]
+          },
+          {
+            org: "NetEase Bohe Live",
+            role: "Ingeniero Senior",
+            period: "10/2017 – 12/2018",
+            desc: "Plataforma de streaming en vivo.",
+            impacts: [
+              "Desarrollo modular e iteraciones continuas."
+            ]
+          }
+        ],
+        education: [
+          { school: "Universidad Tecnológica de Wuhan (Educación Continua)", degree: "Grado en Ciencias de la Computación", period: "2018 – 2023" },
+          { school: "Wuhan Polytechnic", degree: "Técnico Superior en Software de Juegos", period: "2008 – 2011" }
+        ],
+        languages: [
+          "Chino: Nativo",
+          "Inglés: CET-4 (Lectura técnica fluida)"
+        ],
+        hobbies: "Fotografía",
+        footerNote: "Estructura moderna en español · Adaptado automáticamente al idioma del navegador"
+      },
+
+      de: {
+        htmlLang: "de",
+        docTitle: "Heng Zhang — Senior iOS-Entwickler & Mobile Architect (Lebenslauf)",
+        printBtn: "Drucken / PDF",
+        name: "Heng Zhang",
+        subName: "张恒",
+        role: "Senior iOS-Entwickler & Mobile Architect",
+        location: "Wuhan, China",
+        expYears: "15 Jahre Berufserfahrung",
+        personalMeta: "Männlich · 36 Jahre",
+        labels: {
+          summary: "Kurzprofil",
+          skills: "Fachkompetenzen",
+          experience: "Berufserfahrung",
+          projects: "Ausgewählte Projekte",
+          education: "Ausbildung",
+          languages: "Sprachen & Zertifikate",
+          hobbies: "Interessen",
+          impact: "Erfolge"
+        },
+        summary: "Senior Mobile Architect und iOS-Entwickler mit 15 Jahren Berufserfahrung bei führenden Technologieunternehmen wie Alibaba und NetEase. Umfassende Expertise in nativer iOS-Entwicklung (Objective-C / Swift), binärer CocoaPods-Modularisierung, nativen Rewrites von React Native sowie Cross-Platform-Entwicklung (HarmonyOS ArkTS, Flutter). Versiert in Build-Automatisierung (Ruby, Python) und KI-gestützter Softwareentwicklung (Cursor, GitHub Copilot, Codex, Antigravity).",
+        skills: [
+          { title: "iOS Nativ & Architektur", items: ["Objective-C", "Swift", "UIKit", "Swift Package Manager (SPM)", "CocoaPods (Binär)", "FMDB", "WebSocket", "JitsiSDK"], highlight: true },
+          { title: "Cross-Platform & Web", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "JavaScript", "H5 Offline", "XML", "JSP"], highlight: false },
+          { title: "Automatisierung & KI", items: ["Fastlane", "Jenkins", "Ruby", "Python", "C++ Schnittstellen", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
+        ],
+        experience: [
+          {
+            org: "Hubei Shengtian Network Technology",
+            role: "Senior iOS-Entwickler",
+            period: "06/2022 – heute",
+            bullets: [
+              "Entwicklung des internen IM-Tools „Yutang“, Daten-SDK, interne HarmonyOS-Distribution (lokale Datenspeicherung, Socket, Nachrichten-Rendering, Web-Native-Bridge & Push) sowie Übernahme der Android-Client-Wartung.",
+              "Cross-Platform-Entwicklung mit Flutter (GetX) und CI/CD-Automatisierung (Fastlane, Jenkins) für <strong>FlyU</strong> und <strong>MBM (MakeBestMusic)</strong> im Google Play Store und Apple App Store.",
+              "Vollständiges natives iOS-Rewrite der React-Native-App; Senkung der Absturzrate auf <span class='metric-hl'>1 Absturz pro 10.000 Starts</span> (< 0,01 %)."
+            ]
+          },
+          {
+            org: "Banma Network Technology (AliOS)",
+            role: "JavaScript-Entwickler",
+            period: "11/2021 – 04/2022",
+            bullets: [
+              "Wartung und Fehleranalyse der UI-Middleware-Schicht (CAF-Layer, vergleichbar mit iOS UIKit, ohne direkte Endnutzer-Interaktion) für das Automotive-System AliOS inkl. C++-Integration."
+            ]
+          },
+          {
+            org: "Alibaba Group (Kaola)",
+            role: "iOS-Entwickler",
+            period: "01/2019 – 10/2021",
+            bullets: [
+              "Feature-Entwicklung, Performance-Optimierung und Modularisierung der E-Commerce-App Kaola.",
+              "Einführung binärer CocoaPods-Module: Verkürzung der Build-Zeit von <span class='metric-hl'>über 15 Min. auf unter 5 Min.</span>",
+              "Ruby-Automatisierungsskripte für Asset-Splitting und XIB-Prüfungen."
+            ]
+          },
+          {
+            org: "NetEase Media (Peking)",
+            role: "Senior iOS-Entwickler",
+            period: "10/2017 – 12/2018",
+            bullets: [
+              "Entwicklung der Streaming-Plattform NetEase Bohe Live, H5-Offline-Pakete zur Ladezeitoptimierung, Live-SDK für NetEase News sowie CocoaPods-Modularisierung."
+            ]
+          },
+          {
+            org: "Vhall Era Co., Ltd.",
+            role: "iOS Team Lead",
+            period: "07/2015 – 08/2017",
+            bullets: [
+              "Technische Lösungsarchitektur und fachliche Leitung eines <span class='metric-hl'>3-köpfigen Mobile-Teams</span> für die App Mengzhu Live."
+            ]
+          },
+          {
+            org: "Wuhan Sichuang Information System",
+            role: "iOS-Entwickler",
+            period: "01/2011 – 07/2015",
+            bullets: [
+              "XML-basierte Cross-Platform-Middleware (iOS / Android), Behörden-OA-Apps und JSP-Administrationsportale."
+            ]
+          }
+        ],
+        projects: [
+          {
+            org: "Yutang IM",
+            role: "Alleiniger iOS-Entwickler",
+            period: "06/2022 – heute",
+            desc: "Unternehmens-Messenger (verschlüsselte Chats, JitsiSDK-Videokonferenzen, Kalender, Raumreservierung, Aufgaben, SaaS-Workbench).",
+            impacts: [
+              "Natives Rewrite (WebSocket, FMDB) mit <span class='metric-hl'>1 Absturz / 10.000 Starts</span> sowie API-Spezifikation für das Android-Team."
+            ]
+          },
+          {
+            org: "FlyU — AI Music Video",
+            role: "Flutter-Entwickler",
+            period: "07/2026 – 10/2026",
+            desc: "Mit Flutter (GetX) entwickelte KI-Musikvideo-App im <a href='https://apps.apple.com/us/app/flyu-ai-music-video/id6785462381' target='_blank' rel='noopener'>App Store ↗</a> · <a href='https://play.google.com/store/apps/details?id=com.flyu.aos' target='_blank' rel='noopener'>Google Play ↗</a>.",
+            impacts: [
+              "Umsetzung der Kernfunktionen sowie automatisierte Store-Releases über Fastlane und Jenkins."
+            ]
+          },
+          {
+            org: "MBM (MakeBestMusic)",
+            role: "Flutter-Entwickler",
+            period: "12/2025 – 02/2026",
+            desc: "Mit Flutter (GetX) entwickelte KI-Musik-App im <a href='https://apps.apple.com/us/app/makebestmusic-ai-music/id6755950559' target='_blank' rel='noopener'>App Store ↗</a> · <a href='https://play.google.com/store/apps/details?id=com.mbm.aos' target='_blank' rel='noopener'>Google Play ↗</a>.",
+            impacts: [
+              "Aufbau der Kernarchitektur, automatisierter Launch via Fastlane/Jenkins und anschließende Übergabe an das Wartungsteam."
+            ]
+          },
+          {
+            org: "Kaola Global Shopping",
+            role: "Senior-Entwickler",
+            period: "01/2019 – 10/2021",
+            desc: "Grenzüberschreitende E-Commerce-Plattform.",
+            impacts: [
+              "Reibungslose Migration des Kontosystems (URS → Alibaba Havana) und binäre Modularisierung (<span class='metric-hl'>15+ Min. → < 5 Min.</span>)."
+            ]
+          },
+          {
+            org: "NetEase Bohe Live",
+            role: "Senior-Entwickler",
+            period: "10/2017 – 12/2018",
+            desc: "Livestreaming-Plattform von NetEase Media.",
+            impacts: [
+              "Komponentenbasierte Entwicklung und kontinuierliche Releases."
+            ]
+          }
+        ],
+        education: [
+          { school: "Wuhan University of Technology (Weiterbildung)", degree: "B.Sc. Informatik (Computer Science & Technology)", period: "2018 – 2023" },
+          { school: "Wuhan Polytechnic", degree: "Fachhochschulabschluss Spielesoftware", period: "2008 – 2011" }
+        ],
+        languages: [
+          "Chinesisch: Muttersprache",
+          "Englisch: CET-4 (Fließendes Lesen technischer Dokumentation)"
+        ],
+        hobbies: "Fotografie",
+        footerNote: "Tabellarischer Lebenslauf · Angepasst an deutsche Bewerbungsstandards"
+      },
+
+      ja: {
+        htmlLang: "ja",
+        docTitle: "張 恒 (Heng Zhang) — シニアiOSエンジニア / モバイルアーキテクト",
+        printBtn: "印刷 / PDF保存",
+        name: "張 恒",
+        subName: "チョウ コウ / Heng Zhang",
+        role: "シニアiOSエンジニア / モバイルアーキテクト",
+        location: "中国・武漢",
+        expYears: "実務経験 15年",
+        personalMeta: "男性・36歳",
+        labels: {
+          summary: "職務要約・自己PR",
+          skills: "テクニカルスキル",
+          experience: "職務経歴",
+          projects: "主なプロジェクト実績",
+          education: "学歴",
+          languages: "語学・資格",
+          hobbies: "趣味",
+          impact: "主な成果"
+        },
+        summary: "Alibaba（アリババ）やNetEase（網易）などの大手IT企業を含む15年以上のモバイル開発・アーキテクチャ設計経験を持つシニアiOSエンジニアです。Objective-C / SwiftによるiOSネイティブ開発、CocoaPodsによるバイナリコンポーネント化、React Nativeからのフルネイティブ刷新、HarmonyOS（ArkTS）およびFlutterによるクロスプラットフォーム開発に精通しています。Ruby・Pythonを用いた開発自動化に加え、Cursor・GitHub Copilot・Codex・AntigravityなどのAI開発ツールを積極的に活用し、チームの生産性向上に貢献しています。",
+        skills: [
+          { title: "iOSネイティブ・設計", items: ["Objective-C", "Swift", "UIKit", "Swift Package Manager (SPM)", "CocoaPods バイナリ化", "FMDB", "WebSocket", "JitsiSDK"], highlight: true },
+          { title: "クロスプラットフォーム・Web", items: ["HarmonyOS (ArkTS)", "Flutter", "Dart", "GetX", "React Native", "JavaScript", "H5オフラインキャッシュ", "XMLミドルウェア", "JSP"], highlight: false },
+          { title: "自動化・AI開発ツール", items: ["Fastlane", "Jenkins", "Ruby", "Python", "C++連携", "Cursor", "GitHub Copilot", "Codex", "Antigravity"], highlight: true }
+        ],
+        experience: [
+          {
+            org: "湖北盛天網絡技術股份有限公司",
+            role: "シニアiOSエンジニア",
+            period: "2022.06 – 現在",
+            bullets: [
+              "社内IM「魚塘」の機能開発、データSDK保守、社内配布向けHarmonyOS版（ローカルデータ保存・Socket通信・メッセージ描画・Web-Nativeブリッジ・プッシュ通知）の開発に加え、Android版コードの保守・改善も担当。",
+              "Flutter（GetX）およびFastlane・JenkinsによるCI/CD自動化を用いて、海外向けAIアプリ <strong>FlyU</strong> と <strong>MBM (MakeBestMusic)</strong> をGoogle Play / App Store へリリース。",
+              "React Native版からフルネイティブiOSへ刷新し、クラッシュ率を <span class='metric-hl'>1万回起動あたり1回（0.01%未満）</span> まで低減。"
+            ]
+          },
+          {
+            org: "斑馬網絡技術有限公司（Banma / AliOS）",
+            role: "JavaScriptエンジニア",
+            period: "2021.11 – 2022.04",
+            bullets: [
+              "車載OS「AliOS」のUIミドルウェア層（iOSのUIKitに相当するCAF基盤層、非エンドユーザー向け）の不具合調査・保守、およびC++基盤チームとの連携デバッグを担当。"
+            ]
+          },
+          {
+            org: "阿里巴巴（Alibaba Group・考拉海購）",
+            role: "iOSエンジニア",
+            period: "2019.01 – 2021.10",
+            bullets: [
+              "越境ECアプリ「考拉海購」の機能開発、パフォーマンス改善、コンポーネント化を推進。",
+              "CocoaPodsのバイナリ統合により、ビルド時間を <span class='metric-hl'>15分以上から5分未満</span> へ短縮。",
+              "Rubyスクリプトによるリソース自動分割・XIB検出ツールを構築。"
+            ]
+          },
+          {
+            org: "網易伝媒（NetEase Media・北京）",
+            role: "シニアiOS開発エンジニア",
+            period: "2017.10 – 2018.12",
+            bullets: [
+              "ライブ配信アプリ「網易薄荷直播」の開発、H5オフラインパッケージによる高速化、NetEase News等への配信SDK提供、CocoaPodsコンポーネント化を担当。"
+            ]
+          },
+          {
+            org: "微吼時代有限公司（Vhall）",
+            role: "iOS リーダー",
+            period: "2015.07 – 2017.08",
+            bullets: [
+              "技術選定・設計を担当し、<span class='metric-hl'>3名のモバイル開発チーム</span> を牽引して「盟主直播」アプリを開発。"
+            ]
+          },
+          {
+            org: "武漢思創信息系統有限公司",
+            role: "iOSエンジニア",
+            period: "2011.01 – 2015.07",
+            bullets: [
+              "XML設定ベースのクロスプラットフォームミドルウェア（iOS/Android）、自治体向けOAアプリ、JSP管理画面の開発を担当。"
+            ]
+          }
+        ],
+        projects: [
+          {
+            org: "魚塘 IM（社内コラボレーションツール）",
+            role: "iOS単独開発",
+            period: "2022.06 – 現在",
+            desc: "チャット（暗号化・グループ）、音声/ビデオ会議（JitsiSDK）、予定表、会議室予約、ToDo、SaaSワークベンチ等を統合。",
+            impacts: [
+              "WebSocket・FMDBを用いたネイティブ刷新により、クラッシュ率を <span class='metric-hl'>1万回起動あたり1回</span> へ改善。API仕様を整備しAndroid版のネイティブ化にも貢献。"
+            ]
+          },
+          {
+            org: "FlyU — AI Music Video",
+            role: "Flutter開発エンジニア",
+            period: "2026.07 – 2026.10",
+            desc: "Flutter（GetX）製AIミュージックビデオ制作アプリ。<a href='https://apps.apple.com/us/app/flyu-ai-music-video/id6785462381' target='_blank' rel='noopener'>App Store ↗</a> · <a href='https://play.google.com/store/apps/details?id=com.flyu.aos' target='_blank' rel='noopener'>Google Play ↗</a>",
+            impacts: [
+              "主要機能の開発およびFastlane・Jenkinsを用いた自動ビルド・ストア配信パイプラインを構築。"
+            ]
+          },
+          {
+            org: "MBM (MakeBestMusic)",
+            role: "Flutter開発エンジニア",
+            period: "2025.12 – 2026.02",
+            desc: "Flutter（GetX）製AI音楽制作アプリ。<a href='https://apps.apple.com/us/app/makebestmusic-ai-music/id6755950559' target='_blank' rel='noopener'>App Store ↗</a> · <a href='https://play.google.com/store/apps/details?id=com.mbm.aos' target='_blank' rel='noopener'>Google Play ↗</a>",
+            impacts: [
+              "初期コア機能の設計・開発およびFastlane/Jenkinsによる自動リリースを担当後、後続バージョンの保守を他メンバーへ引き継ぎ。"
+            ]
+          },
+          {
+            org: "考拉海購（越境ECアプリ）",
+            role: "シニアエンジニア",
+            period: "2019.01 – 2021.10",
+            desc: "大規模越境ECプラットフォーム。",
+            impacts: [
+              "網易アカウント（URS）からアリババアカウント（Havana）への無停止移行およびバイナリコンポーネント化（<span class='metric-hl'>15分+ → 5分未満</span>）を達成。"
+            ]
+          },
+          {
+            org: "網易薄荷直播",
+            role: "シニア開発エンジニア",
+            period: "2017.10 – 2018.12",
+            desc: "NetEase Media傘下のライブ配信プラットフォーム。",
+            impacts: [
+              "コンポーネント単位での開発および継続的リリースを担当。"
+            ]
+          }
+        ],
+        education: [
+          { school: "武漢理工大学 継続教育学院", degree: "学士（コンピュータサイエンス＆テクノロジー）", period: "2018 – 2023" },
+          { school: "武漢職業技術学院", degree: "専門士（ゲームソフトウェア専攻）", period: "2008 – 2011" }
+        ],
+        languages: [
+          "中国語：ネイティブ",
+          "英語：大学英語四級（CET-4・技術ドキュメントの読解に支障なし）"
+        ],
+        hobbies: "写真撮影",
+        footerNote: "履歴書・職務経歴書フォーマット準拠 · ブラウザ言語自動判定対応"
+      }
+    };
+
+    const SUPPORTED = ["zh", "en", "fr", "es", "de", "ja"];
+
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get("lang");
+      if (urlLang && SUPPORTED.includes(urlLang.toLowerCase())) {
+        return urlLang.toLowerCase();
+      }
+      const saved = localStorage.getItem("resume_lang");
+      if (saved && SUPPORTED.includes(saved)) {
+        return saved;
+      }
+      const browserLangs = navigator.languages && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || "en"];
+      for (const l of browserLangs) {
+        const prefix = l.toLowerCase().split("-")[0];
+        if (SUPPORTED.includes(prefix)) return prefix;
+      }
+      return "en";
+    }
+
+    function renderSkills(d) {
+      return `
+        <section class="section">
+          <h2 class="section-title">${d.labels.skills}</h2>
+          <div class="skills-grid">
+            ${d.skills.map(g => `
+              <div class="skill-group">
+                <div class="skill-group-title">${g.title}</div>
+                <div class="tag-list">
+                  ${g.items.map(t => `<span class="tag ${g.highlight ? "highlight" : ""}">${t}</span>`).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderExperience(d, lang) {
+      return `
+        <section class="section">
+          <h2 class="section-title">${d.labels.experience}</h2>
+          <div class="entry-list">
+            ${d.experience.map(item => `
+              <article class="entry-card">
+                <div class="entry-head">
+                  <div class="entry-title-wrap">
+                    <span class="entry-org">${item.org}</span>
+                    <span class="entry-role">${item.role}</span>
+                  </div>
+                  <span class="entry-period">${item.period}</span>
+                </div>
+                <div class="entry-body">
+                  ${item.bullets ? `
+                    ${lang === "zh" && item.impacts ? `<div class="entry-sublabel">${d.labels.content}</div>` : ""}
+                    <ul class="bullet-list">${item.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+                  ` : ""}
+                  ${item.impacts ? `
+                    <div class="entry-sublabel">${d.labels.impact}</div>
+                    <ul class="bullet-list">${item.impacts.map(b => `<li>${b}</li>`).join("")}</ul>
+                  ` : ""}
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderProjects(d) {
+      return `
+        <section class="section">
+          <h2 class="section-title">${d.labels.projects}</h2>
+          <div class="entry-list">
+            ${d.projects.map(p => `
+              <article class="entry-card">
+                <div class="entry-head">
+                  <div class="entry-title-wrap">
+                    <span class="entry-org">${p.org}</span>
+                    <span class="entry-role">${p.role}</span>
+                  </div>
+                  <span class="entry-period">${p.period}</span>
+                </div>
+                <div class="entry-body">
+                  ${p.desc ? `<p class="entry-desc">${p.desc}</p>` : ""}
+                  <ul class="bullet-list">${p.impacts.map(i => `<li>${i}</li>`).join("")}</ul>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderEducation(d, lang) {
+      if (lang === "de") {
+        return `
+          <section class="section">
+            <h2 class="section-title">${d.labels.education}</h2>
+            <div class="entry-list">
+              ${d.education.map(e => `
+                <div class="entry-card de-edu-row">
+                  <span class="entry-period">${e.period}</span>
+                  <div>
+                    <div class="edu-school">${e.school}</div>
+                    <div class="edu-detail"><span>${e.degree}</span></div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      }
+      return `
+        <section class="section">
+          <h2 class="section-title">${d.labels.education}</h2>
+          <div class="mini-card">
+            ${d.education.map(e => `
+              <div class="edu-item">
+                <div class="edu-school">${e.school}</div>
+                <div class="edu-detail">
+                  <span>${e.degree}</span>
+                  <span class="entry-period">${e.period}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderLangAndHobbies(d, stacked) {
+      return `
+        <div class="${stacked ? "" : "two-col-mini"}">
+          <section class="section">
+            <h2 class="section-title">${d.labels.languages}</h2>
+            <div class="mini-card">
+              <ul class="bullet-list">
+                ${d.languages.map(l => `<li>${l}</li>`).join("")}
+              </ul>
+            </div>
+          </section>
+          <section class="section">
+            <h2 class="section-title">${d.labels.hobbies}</h2>
+            <div class="mini-card">
+              <div class="tag-list">
+                <span class="tag highlight">${d.hobbies}</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderHeader(d, lang) {
+      const showPersonal = lang !== "en" && d.personalMeta;
+      return `
+        <header class="resume-header">
+          <div class="header-main">
+            <div class="name-row">
+              <h1 class="name-title">${d.name}</h1>
+              ${d.subName ? `<span class="furigana">${d.subName}</span>` : ""}
+            </div>
+            <div class="role-subtitle">${d.role}</div>
+            <div class="meta-list">
+              <span class="meta-item">${ICONS.briefcase}<span>${d.expYears}</span></span>
+              <span class="meta-item">${ICONS.pin}<span>${d.location}</span></span>
+              ${showPersonal ? `<span class="meta-item">${ICONS.user}<span>${d.personalMeta}</span></span>` : ""}
+              <span class="meta-item">${ICONS.mail}<a href="mailto:henry4appleid@gmail.com">henry4appleid@gmail.com</a></span>
+              <span class="meta-item">${ICONS.github}<a href="https://github.com/iPermanent" target="_blank" rel="noopener">github.com/iPermanent</a></span>
+            </div>
+            ${lang === "ja" ? `
+              <div class="ja-meta-table">
+                <div class="ja-meta-cell"><span class="ja-meta-label">氏名</span>${d.name} (${d.subName})</div>
+                <div class="ja-meta-cell"><span class="ja-meta-label">年齢・性別</span>${d.personalMeta}</div>
+                <div class="ja-meta-cell"><span class="ja-meta-label">現住所</span>${d.location}</div>
+              </div>
+            ` : ""}
+          </div>
+          <div class="monogram-badge" aria-hidden="true">HZ</div>
+        </header>
+      `;
+    }
+
+    function render(lang) {
+      const d = DATA[lang] || DATA.en;
+      document.documentElement.lang = d.htmlLang;
+      document.documentElement.setAttribute("data-locale", lang);
+      document.title = d.docTitle;
+      document.getElementById("printLabel").textContent = d.printBtn;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      const summarySection = `
+        <section class="section">
+          <h2 class="section-title">${d.labels.summary}</h2>
+          <div class="summary-box">${d.summary}</div>
+        </section>
+      `;
+
+      let bodyHtml = "";
+      if (lang === "fr") {
+        // French 2-column: Left sidebar (Skills, Languages, Hobbies) | Right main (Profil, Experience, Projects, Education)
+        bodyHtml = `
+          <div class="layout-grid">
+            <aside class="sidebar-col">
+              ${renderSkills(d)}
+              ${renderLangAndHobbies(d, true)}
+            </aside>
+            <div class="main-col">
+              ${summarySection}
+              ${renderExperience(d, lang)}
+              ${renderProjects(d)}
+              ${renderEducation(d, lang)}
+            </div>
+          </div>
+        `;
+      } else if (lang === "es") {
+        // Spanish 2-column: Main left (Profil, Experience, Projects) | Sidebar right (Skills, Education, Languages, Hobbies)
+        bodyHtml = `
+          <div class="layout-grid">
+            <div class="main-col">
+              ${summarySection}
+              ${renderExperience(d, lang)}
+              ${renderProjects(d)}
+            </div>
+            <aside class="sidebar-col">
+              ${renderSkills(d)}
+              ${renderEducation(d, lang)}
+              ${renderLangAndHobbies(d, true)}
+            </aside>
+          </div>
+        `;
+      } else {
+        // ZH, EN, DE, JA single-flow (with DE date-grid & JA bordered table via CSS)
+        bodyHtml = `
+          ${summarySection}
+          ${renderSkills(d)}
+          ${renderExperience(d, lang)}
+          ${renderProjects(d)}
+          ${renderEducation(d, lang)}
+          ${renderLangAndHobbies(d, false)}
+        `;
+      }
+
+      document.getElementById("resumeRoot").innerHTML = `
+        ${renderHeader(d, lang)}
+        ${bodyHtml}
+        <footer class="resume-footer">
+          <span>${d.footerNote}</span>
+          <span>github.com/iPermanent</span>
+        </footer>
+      `;
+    }
+
+    // Event Bindings
+    document.getElementById("langGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest(".lang-btn");
+      if (!btn) return;
+      const lang = btn.dataset.lang;
+      localStorage.setItem("resume_lang", lang);
+      render(lang);
+    });
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const btn = document.getElementById("themeBtn");
+      if (btn) btn.textContent = theme === "light" ? "🌙" : "☀️";
+    }
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      const next = current === "dark" ? "light" : "dark";
+      localStorage.setItem("resume_theme", next);
+      applyTheme(next);
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // Init
+    applyTheme(localStorage.getItem("resume_theme") || "dark");
+    render(detectInitialLang());
+  </script>
+</body>
+</html>
